@@ -22,7 +22,6 @@
 
 # CELL ********************
 
-# Everything we may want to change later is here, in one place.
 import json
 import os
 import time
@@ -30,7 +29,7 @@ import requests
 
 BASE_URL = "https://api.openaq.org/v3"
 
-#reading the API key from a Lakehouse file
+#reading the API key from a Lakehouse cfile
 #key not in the code, so it is never pushed to GitHub
 with open("/lakehouse/default/Files/config/openaq_key.txt") as key_file:
     API_KEY = key_file.read().strip()

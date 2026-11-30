@@ -152,7 +152,7 @@ Between about 78,000 and 159,000 trips per day, with a weekly pattern. The lowes
 
 PM2.5 is below 20 µg/m³ on most days. In the middle of July there are about four days where the city average is between 49 and 87. NO2 is between about 4 and 28 ppb.
 
-![Mobility and air quality](air_and_mobil_quality.jpeg)
+![Mobility and air quality](docs/air_and_mobil_quality.jpeg)
 
 The correlation between trips per day and PM2.5 is 0.15, which is weak. On the four bad days in July the number of trips was normal (114,000 to 128,000). So in this data I do not see that more taxi traffic means worse air on the same day. It is only 92 days, and the four extreme days have a big effect on the number.
 

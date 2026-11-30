@@ -144,21 +144,21 @@ I did not use parallel branches. My capacity is small (F2), and I want the order
 
 Made by `nb_gold_dashboards`.
 
-![Mobility](docs/images/1_mobility.png)
+![Mobility](docs/mobility.jpeg)
 
 Between about 78,000 and 159,000 trips per day, with a weekly pattern. The lowest days are around 4 July and at the end of August. The busiest pickup zone is JFK Airport, then Midtown Center and Upper East Side South. The average fare is around 21 dollars.
 
-![Air quality](docs/images/2_air_quality.png)
+![Air quality](docs/air_quality.jpeg)
 
 PM2.5 is below 20 µg/m³ on most days. In the middle of July there are about four days where the city average is between 49 and 87. NO2 is between about 4 and 28 ppb.
 
-![Mobility and air quality](docs/images/3_mobility_air_quality.png)
+![Mobility and air quality](docs/mobility_air_quality.jpeg)
 
 The correlation between trips per day and PM2.5 is 0.15, which is weak. On the four bad days in July the number of trips was normal (114,000 to 128,000). So in this data I do not see that more taxi traffic means worse air on the same day. It is only 92 days, and the four extreme days have a big effect on the number.
 
 I did not put trips and PM2.5 on one chart with two y-axes. With two scales you can make any two lines look related. They are below each other with the same dates.
 
-![Economy](docs/images/4_economy.png)
+![Economy](docs/Economic.jpeg)
 
 Revenue is a few million dollars per day. In the three months the rate moved between 1.134 and 1.170 dollars for one euro, so the same revenue changes by about 3% in euros. US GDP in 2025 is 30.8 trillion dollars.
 

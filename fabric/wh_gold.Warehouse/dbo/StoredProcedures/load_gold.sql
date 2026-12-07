@@ -1,6 +1,4 @@
--- ===== Script 1: the procedure that builds the Gold star schema =====
--- It reads the clean tables from the Silver lakehouse and (re)creates every Gold table.
--- Running it again replaces the old tables, so the result is always the same.
+-- ===== procedure that builds the Gold star schema =====
 CREATE PROCEDURE dbo.load_gold
 AS
 BEGIN
@@ -64,7 +62,6 @@ BEGIN
     FROM lh_silver.dbo.air_locations;
 
     -- Step 6: FactTaxiDaily. One row per day and pickup zone.
-    -- First the daily totals, then the revenue in euros with the rate of that day.
     DROP TABLE IF EXISTS dbo.FactTaxiDaily;
     CREATE TABLE dbo.FactTaxiDaily AS
     SELECT
@@ -94,7 +91,6 @@ BEGIN
         ON fx.rate_date = d.pickup_date;
 
     -- Step 7: FactAirQualityDaily. One row per day, station and pollutant.
-    -- A day is kept only if at least 18 of its 24 hours were measured.
     DROP TABLE IF EXISTS dbo.FactAirQualityDaily;
     CREATE TABLE dbo.FactAirQualityDaily AS
     SELECT
@@ -109,6 +105,22 @@ BEGIN
     FROM lh_silver.dbo.air_hourly
     GROUP BY measurement_date, location_id, parameter, unit
     HAVING COUNT(DISTINCT measurement_hour) >= 18;
+    -- Step 8: FactWeatherDaily. One row per day and borough.
+    DROP TABLE IF EXISTS dbo.FactWeatherDaily;
+    CREATE TABLE dbo.FactWeatherDaily AS
+    SELECT
+        YEAR(weather_date) * 10000 + MONTH(weather_date) * 100 + DAY(weather_date) AS date_key,
+        CAST(borough AS varchar(50))                    AS borough,
+        ROUND(AVG(temperature_c), 1)                    AS avg_temperature_c,
+        MIN(temperature_c)                              AS min_temperature_c,
+        MAX(temperature_c)                              AS max_temperature_c,
+        ROUND(SUM(precipitation_mm), 1)                 AS precipitation_mm,
+        SUM(CASE WHEN is_wet = 1 THEN 1 ELSE 0 END)     AS wet_hours,
+        ROUND(AVG(wind_speed_kmh), 1)                   AS avg_wind_speed_kmh,
+        COUNT(DISTINCT weather_hour)                    AS hours_measured
+    FROM lh_silver.dbo.weather_hourly
+    GROUP BY weather_date, borough
+    HAVING COUNT(DISTINCT weather_hour) >= 18;
 
 END;
 
